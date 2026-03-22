@@ -14,3 +14,12 @@ Overview of the project
 <img width="566" height="648" alt="image" src="https://github.com/user-attachments/assets/4eb16983-be95-4691-9ce6-2ba5f95c2ed6" />
 <img width="644" height="290" alt="image" src="https://github.com/user-attachments/assets/0119ab9c-c32b-40f7-ae4a-c2e51772fe02" />
 <img width="696" height="411" alt="image" src="https://github.com/user-attachments/assets/6066ce18-e81c-4919-9516-9461f386bf33" />
+
+
+Which paper are you working on
+○ The project plan
+○ Your goals with the project
+○ A section for each analysis you run with methods, results, and short
+discussion
+○ Any general thoughts and discussions about the project
+○ Suggestion: Daily log of what you did
