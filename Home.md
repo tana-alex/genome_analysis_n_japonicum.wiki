@@ -23,3 +23,16 @@ Which paper are you working on
 discussion
 ○ Any general thoughts and discussions about the project
 ○ Suggestion: Daily log of what you did
+
+
+
+Why is the Niphotrichum japonicum moss of interest, on what aspects of it did the authors focus?
+What different kinds of sequencing data were used for the genome assembly? Why did they use more than one technique?
+To what extent was the genome sequenced (what resolution)?
+Why are the authors looking at gene duplications and why are they separating them between whole genome and single-gene duplications?
+What software was used to annotate the genome and what two strategies were used for gene prediction?
+What Gene ontology terms came up when looking at unique genes of N. japonicum?
+What genes were upregulated and how did they go about finding upregulated genes, what data do they start with etc.?
+What was the experimental setup to identify genes important for heat stress?
+What proteins do they identify relating to heat stress and why do they think so?
+What were the main results and conclusions of this study?
