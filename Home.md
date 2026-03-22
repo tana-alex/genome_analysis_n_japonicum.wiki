@@ -26,13 +26,13 @@ discussion
 
 
 
-Why is the Niphotrichum japonicum moss of interest, on what aspects of it did the authors focus?
-What different kinds of sequencing data were used for the genome assembly? Why did they use more than one technique?
-To what extent was the genome sequenced (what resolution)?
-Why are the authors looking at gene duplications and why are they separating them between whole genome and single-gene duplications?
-What software was used to annotate the genome and what two strategies were used for gene prediction?
-What Gene ontology terms came up when looking at unique genes of N. japonicum?
-What genes were upregulated and how did they go about finding upregulated genes, what data do they start with etc.?
-What was the experimental setup to identify genes important for heat stress?
-What proteins do they identify relating to heat stress and why do they think so?
-What were the main results and conclusions of this study?
+1. Why is the Niphotrichum japonicum moss of interest, on what aspects of it did the authors focus?
+1. What different kinds of sequencing data were used for the genome assembly? Why did they use more than one technique?
+1. To what extent was the genome sequenced (what resolution)?
+1. Why are the authors looking at gene duplications and why are they separating them between whole genome and single-gene duplications?
+1. What software was used to annotate the genome and what two strategies were used for gene prediction?
+1. What Gene ontology terms camez up when looking at unique genes of N. japonicum?
+1. What genes were upregulated and how did they go about finding upregulated genes, what data do they start with etc.?
+1. What was the experimental setup to identify genes important for heat stress?
+1. What proteins do they identify relating to heat stress and why do they think so?
+1. What were the main results and conclusions of this study?
