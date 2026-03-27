@@ -1,13 +1,19 @@
 Overview of the project
 - Goals
+> collect insights on heat tolerance mechanism and genes involved of m.japonicum
 - Type of sample
+[CRA011577](https://ngdc.cncb.ac.cn/gsa/browse/CRA011577)	The RNA clean reads of Niphotrichum japonicum
+[CRA011557](https://ngdc.cncb.ac.cn/gsa/browse/CRA011557)	The Hi-C clean reads of Niphotrichum japonicum
+[CRA011558](https://ngdc.cncb.ac.cn/gsa/browse/CRA011558)	The Nanopore raw reads of Niphotrichum japonicum
+[CRA011555](https://ngdc.cncb.ac.cn/gsa/browse/CRA011555)	The Illumina clean reads of Niphotrichum japonicum
 - Type of data
+
 - Which analyses / softwares
+dna seq sample illumnia -> 
 - Time frame
 - Attention to checkpoints
 - Plan for long running times
 - Data management plan
-
 
 <img width="658" height="165" alt="image" src="https://github.com/user-attachments/assets/83fa321f-c5a8-4233-903e-dee2f6dbc61c" />
 
@@ -18,6 +24,25 @@ Overview of the project
 
 Which paper are you working on
 ○ The project plan
+
+week | task | estimated time | status | comment
+13   | set up environment, project and data
+13   | project plan draft
+14   | Reads preprocessing: trimming + quality check (before and after)
+15   | project plan ready
+15   | Genome assembly of Nanopore reads.
+15   | Differential expression pipeline is set
+16   | Polish the assembly with Illumina reads.
+16   | Assembly quality assessment with Busco and Quast.
+17   |Structural and functional annotation.
+17   | Differential expression analysis (including different comparisons)
+17   | Anotation results analysis
+17   | documentation update and results refinement
+19   | additional analysis if i have time and interest + documentation update
+21   | submit materials
+22   | project presentation
+
+
 ○ Your goals with the project
 ○ A section for each analysis you run with methods, results, and short
 discussion
