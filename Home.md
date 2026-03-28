@@ -15,57 +15,55 @@ Overview of the project
 ## Proposed N.japonicum Genome Analysis Workflow
 
 ```mermaid
+
 flowchart TD
-    A[Start: Plant Material & Stress Treatment] --> B[DNA Sequencing]
-    A --> C[RNA Sequencing]
+    A1[Illumina NovaSeq<br>Short Reads] --> B1
+    A2[Nanopore PromethION<br>Long Reads] --> B6
+    A4[Illumina NovaSeq<br>RNA-seq Reads] --> C2
+    B8 --> A5[GCE<br>K-mer Analysis]
+    A6[Repeat Libraries] --> D1
+    A7[7 Embryophytes<br>Proteome sequences] --> D2
+    B8--> A10[Final Assembly<br>14 Pseudochromosomes]
 
     subgraph B [DNA Sequencing & Genome Assembly]
-        B0[Illumina NovaSeq<br>Short Reads] --> B1[FastQC<br>Quality Control]
-        B1 --> B14[Trimmomatic<br>Quality Filtering]
-        B14 --> B2[FastQC<br>Quality Control over cleaned reads]
-        B2 --> B3[GCE<br>K-mer Analysis]
-        B2 --> B4
-        
-        B5[Nanopore PromethION<br>Long Reads] --> B6[NextDenovo<br>De Novo Assembly]
-        B6 --> B7[NextPolish<br>Polishing]
+        B1[FastQC<br>Quality Control] --> B2[Trimmomatic<br>Quality Filtering]
+        B2--> B3[FastQC<br>Quality Control over cleaned reads]
+        B3 --> B4
+        B6[NextDenovo<br>De Novo Assembly] --> B7[NextPolish<br>Polishing]
         B7 --> B4[Pilon<br> Correction]
-        B4 --> B8[Decontamination<br>BLASTN + GC-depth]
-        
-        B9[Hi-C Sequencing] --> B10[Juicer<br>Valid Data Extraction]
-        B10 --> B11[3D-DNA Pipeline<br>Scaffolding to Chromosomes]
-        B11 --> B12[Juicebox<br>Manual Adjustment]
-        B12 --> B13[Final Assembly<br>14 Pseudochromosomes]
+        B4 --> B8[Assembly quality<br>Busco and Quast]
     end
 
     subgraph C [RNA Sequencing & Transcriptomics]
-        C1[Illumina NovaSeq<br>RNA-seq Reads] --> C2[Trimmomatic<br>Quality Filtering]
-        C2 --> C3[Trinity<br>De Novo Assembly / Unigenes]
+        C2[Trimmomatic<br>Quality Filtering] --> C3[Trinity<br>De Novo Assembly / Unigenes]
         C3 --> C4[HISAT2<br>Read Mapping to Genome]
         C4 --> C5[StringTie<br>Counts & TPM Calculation]
         C5 --> C6[DESeq2<br>Differential Expression Analysis]
-        
-        C2 --> C7[TopHat2<br>EST Evidence for Annotation]
     end
 
-    subgraph D [Genome Annotation & Analysis]
+    subgraph D [Genome Annotation]
         D1[Repeat Annotation<br>Piler, LTR_FINDER, RepeatScout,<br>RepeatMasker, Tandem Repeats Finder] --> D2[Gene Prediction<br>BRAKER2]
         D2 --> D3[Functional Annotation<br>DIAMOND, eggNOG-mapper,<br>InterProScan, PANNZER2,<br>KofamKOALA, iTAK]
-        D3 --> D4[Comparative Genomics<br>OrthoFinder]
-        D4 --> D5[Phylogenetic Tree<br>MAFFT + IQ-TREE2 + BEAST2]
-        
-        D6[Synteny & WGD Analysis<br>jcvi, WGDI, ksrates,<br>KaKs_Calculator] --> D7[Gene Family Identification<br>BLASTP + InterProScan]
+        D8[TopHat2<br>EST Evidence for Annotation] --> D3
     end
 
     subgraph E [Integration & Network Analysis]
-        E1[WGCNA<br>Weighted Correlation Network Analysis] --> E2[Co-expression Modules & Hub Genes]
-        E3[Custom Workflow<br>Pecrix et al. 2018] --> E4[Identification of<br>Physical Gene Clusters 'Islands']
+        E1[WGCNA<br>Weighted Correlation Network Analysis] 
+        E3[Custom Workflow<br>Pecrix et al. 2018]
     end
 
-    B13 --> D
-    C6 --> E
-    D --> E
-    E --> F[Output: Insights into<br>Heat Stress Response Mechanisms]
+    A10 --> D1
+    A9 --> E1
+    A9 --> E3
+    A16 --> E3
+    C2 --> D8
+    E1 --> E2[Co-expression Modules & Hub Genes]
+    E3 --> E4[Identification of<br>Physical Gene Clusters 'Islands']
 
+    C6 --> A9[Expression Matrix]
+    D3 --> A16[Functional Annotation<br>and Coordinates]
+
+      
 ```
 
 - Time frame
@@ -241,4 +239,4 @@ flowchart TD
     C6 --> A9[Expression Matrix]
     F --> A15[Orthogroups,<br>Synteny blocks,<br>Gene families]
     D3 --> A16[Functional Annotation<br>and Coordinates]
-
+```
