@@ -23,33 +23,32 @@ flowchart TD
     B8 --> A5[GCE<br>K-mer Analysis]
     A6[Repeat Libraries] --> D1
     A7[7 Embryophytes<br>Proteome sequences] --> D2
-    B8--> A10[Final Assembly<br>14 Pseudochromosomes]
+    B8--> A10[Final Assembly<br>Only 3d Chromosome]
 
     subgraph B [DNA Sequencing & Genome Assembly]
         B1[FastQC<br>Quality Control] --> B2[Trimmomatic<br>Quality Filtering]
         B2--> B3[FastQC<br>Quality Control over cleaned reads]
         B3 --> B4
-        B6[NextDenovo<br>De Novo Assembly] --> B7[NextPolish<br>Polishing]
+        B6[Flye<br>De Novo Assembly] --> B7[NextPolish<br>Polishing]
         B7 --> B4[Pilon<br> Correction]
-        B4 --> B8[Assembly quality<br>Busco and Quast]
+        B4 --> B8[Assembly quality<br>Busco, Quast and BCFtools]
     end
 
     subgraph C [RNA Sequencing & Transcriptomics]
         C2[Trimmomatic<br>Quality Filtering] --> C3[Trinity<br>De Novo Assembly / Unigenes]
-        C3 --> C4[HISAT2<br>Read Mapping to Genome]
-        C4 --> C5[StringTie<br>Counts & TPM Calculation]
+        C3 --> C4[STAR<br>RNA Alignment]
+        C4 --> C5[HTSeq<br>Feature Counts Matrix]
         C5 --> C6[DESeq2<br>Differential Expression Analysis]
     end
 
     subgraph D [Genome Annotation]
-        D1[Repeat Annotation<br>Piler, LTR_FINDER, RepeatScout,<br>RepeatMasker, Tandem Repeats Finder] --> D2[Gene Prediction<br>BRAKER2]
-        D2 --> D3[Functional Annotation<br>DIAMOND, eggNOG-mapper,<br>InterProScan, PANNZER2,<br>KofamKOALA, iTAK]
-        D8[TopHat2<br>EST Evidence for Annotation] --> D3
+        D1[Repeat Annotation<br>RepeatMasker] --> D2
+        D2[Gene Prediction<br>BRAKER2] --> D3[Functional Annotation<br>eggNOG-mapper]
+
     end
 
     A10 --> D1
-    C2 --> D8
-
+    C4  --> D2
     C6 --> A9[Expression Matrix]
     D3 --> A16[Functional Annotation<br>and Coordinates]
 
