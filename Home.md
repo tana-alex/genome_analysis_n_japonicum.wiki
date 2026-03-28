@@ -24,6 +24,7 @@ folder structue
 ----rna
 ----?
 --indermediate
+----
 --preprocessed
 ----
 --output
@@ -94,3 +95,64 @@ discussion
 1. What was the experimental setup to identify genes important for heat stress?
 1. What proteins do they identify relating to heat stress and why do they think so?
 1. What were the main results and conclusions of this study?
+
+
+notes from sem March
+* only chromosome 3
+* checkout available modules for project plan vs paper
+* some 3d gemone tooling - Hi-C?
+* 
+
+
+original article
+
+## Niphotrichum japonicum Genome Analysis Workflow
+
+```mermaid
+flowchart TD
+    A[Start: Plant Material & Stress Treatment] --> B[DNA Sequencing]
+    A --> C[RNA Sequencing]
+
+    subgraph B [DNA Sequencing & Genome Assembly]
+        B1[Illumina NovaSeq<br>Short Reads] --> B2[Trimmomatic<br>Quality Filtering]
+        B2 --> B3[GCE<br>K-mer Analysis]
+        B3 --> B4[Genome Size Estimation<br>~184 Mb]
+        
+        B5[Nanopore PromethION<br>Long Reads] --> B6[NextDenovo<br>De Novo Assembly]
+        B6 --> B7[NextPolish & Pilon<br>Polishing / Correction]
+        B7 --> B8[Decontamination<br>BLASTN + GC-depth]
+        
+        B9[Hi-C Sequencing] --> B10[Juicer<br>Valid Data Extraction]
+        B10 --> B11[3D-DNA Pipeline<br>Scaffolding to Chromosomes]
+        B11 --> B12[Juicebox<br>Manual Adjustment]
+        B12 --> B13[Final Assembly<br>14 Pseudochromosomes]
+    end
+
+    subgraph C [RNA Sequencing & Transcriptomics]
+        C1[Illumina NovaSeq<br>RNA-seq Reads] --> C2[Trimmomatic<br>Quality Filtering]
+        C2 --> C3[Trinity<br>De Novo Assembly / Unigenes]
+        C3 --> C4[HISAT2<br>Read Mapping to Genome]
+        C4 --> C5[StringTie<br>Counts & TPM Calculation]
+        C5 --> C6[DESeq2<br>Differential Expression Analysis]
+        
+        C2 --> C7[TopHat2<br>EST Evidence for Annotation]
+    end
+
+    subgraph D [Genome Annotation & Analysis]
+        D1[Repeat Annotation<br>Piler, LTR_FINDER, RepeatScout,<br>RepeatMasker, Tandem Repeats Finder] --> D2[Gene Prediction<br>BRAKER2]
+        D2 --> D3[Functional Annotation<br>DIAMOND, eggNOG-mapper,<br>InterProScan, PANNZER2,<br>KofamKOALA, iTAK]
+        D3 --> D4[Comparative Genomics<br>OrthoFinder]
+        D4 --> D5[Phylogenetic Tree<br>MAFFT + IQ-TREE2 + BEAST2]
+        
+        D6[Synteny & WGD Analysis<br>jcvi, WGDI, ksrates,<br>KaKs_Calculator] --> D7[Gene Family Identification<br>BLASTP + InterProScan]
+    end
+
+    subgraph E [Integration & Network Analysis]
+        E1[WGCNA<br>Weighted Correlation Network Analysis] --> E2[Co-expression Modules & Hub Genes]
+        E3[Custom Workflow<br>Pecrix et al. 2018] --> E4[Identification of<br>Physical Gene Clusters 'Islands']
+    end
+
+    B13 --> D
+    C6 --> E
+    D --> E
+    E --> F[Output: Insights into<br>Heat Stress Response Mechanisms]
