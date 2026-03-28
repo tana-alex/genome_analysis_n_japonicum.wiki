@@ -50,6 +50,7 @@ flowchart TD
     A10 --> D1
     C4  --> D2
     C6 --> A9[Expression Matrix]
+    A9 --> A20[Optional: Pathway Analysis]
     D3 --> A16[Functional Annotation<br>and Coordinates]
 
       
@@ -114,7 +115,7 @@ week | task | estimated time | status | comment
 
 17   | documentation update and results refinement
 
-19   | additional analysis if i have time and interest + documentation update
+19   | additional Pathway analysis if i have time and interest + documentation update
 
 21   | submit materials
 
