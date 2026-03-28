@@ -50,7 +50,7 @@ flowchart TD
     A10 --> D1
     C4  --> D2
     C6 --> A9[Expression Matrix]
-    A9 --> A20[Optional: KEGG<br>Pathway Analysis]
+    A9 --> A20[Optional: KEGG & GO<br>Pathway Analysis]
     D3 --> A16[Functional Annotation<br>and Coordinates]
 
       
