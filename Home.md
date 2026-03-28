@@ -47,18 +47,8 @@ flowchart TD
         D8[TopHat2<br>EST Evidence for Annotation] --> D3
     end
 
-    subgraph E [Integration & Network Analysis]
-        E1[WGCNA<br>Weighted Correlation Network Analysis] 
-        E3[Custom Workflow<br>Pecrix et al. 2018]
-    end
-
     A10 --> D1
-    A9 --> E1
-    A9 --> E3
-    A16 --> E3
     C2 --> D8
-    E1 --> E2[Co-expression Modules & Hub Genes]
-    E3 --> E4[Identification of<br>Physical Gene Clusters 'Islands']
 
     C6 --> A9[Expression Matrix]
     D3 --> A16[Functional Annotation<br>and Coordinates]
