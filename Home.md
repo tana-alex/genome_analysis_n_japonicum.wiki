@@ -1,12 +1,24 @@
 Overview of the project
 - Goals
 > collect insights on heat tolerance mechanism and genes involved of m.japonicum
+
+
 - Type of sample
 [CRA011577](https://ngdc.cncb.ac.cn/gsa/browse/CRA011577)	The RNA clean reads of Niphotrichum japonicum
 [CRA011557](https://ngdc.cncb.ac.cn/gsa/browse/CRA011557)	The Hi-C clean reads of Niphotrichum japonicum
 [CRA011558](https://ngdc.cncb.ac.cn/gsa/browse/CRA011558)	The Nanopore raw reads of Niphotrichum japonicum
 [CRA011555](https://ngdc.cncb.ac.cn/gsa/browse/CRA011555)	The Illumina clean reads of Niphotrichum japonicum
 - Type of data
+
+## Needed Data (from the Article)
+
+| Sample Type | Data Type | Description | Source in Article |
+|:------------|:----------|:------------|:------------------|
+| **Gametophyte tissue** | DNA (Illumina short-read) | 120.08 Gb, 150 bp paired-end for genome survey and polishing | "Materials and methods: DNA sequencing" |
+| **Gametophyte tissue** | DNA (Nanopore long-read) | 79.16 Gb for de novo assembly | "Materials and methods: DNA sequencing" |
+| **Gametophyte tissue** | RNA (Illumina RNA-seq) | 15 samples: control (20°C) + 4 heat stress time points (1h, 3h, 6h, 12h at 42°C), 3 biological replicates each | "Materials and methods: Heat stress experiments" |
+| **Reference Data** | 7 embryophyte proteomes | *A. thaliana*, *A. filiculoides*, *M. polymorpha*, *O. sativa*, *P. patens*, *S. cucullata*, *S. moellendorffii* for BRAKER2 training | "Materials and methods: Gene annotation" |
+| **Reference Data** | Repeat libraries | Repbase v21.01 + de novo repeat libraries for RepeatMasker | "Materials and methods: Repeat annotation" |
 
 - Which analyses / softwares
 
@@ -77,6 +89,55 @@ folder structue
 ----annotations
 ----diff_expression
 
+
+
+genome_analysis_n_japonicum/
+N_japonicum_project/
+│
+├── raw_data/
+│   ├── dna_samples/
+│   │   ├── illumina/
+│   │   └── nanopore/
+│   ├── rna_samples/
+│   │   └── fastq/
+│   └── references/
+│       ├── embryophyte_proteomes/
+│       ├── repeat_libraries/
+│       ├── busco_lineages/
+│
+├── pipelines/
+│   │
+│   ├── 01_dna_assembly/
+│   │   ├── input/
+│   │   ├── 01_qc_trimming/
+│   │   ├── 02_assembly/
+│   │   ├── 03_polishing/
+│   │   ├── 04_quality_assessment/
+│   │   │── results/
+│   │   └── logs/
+│   │
+│   ├── 02_rna_analysis/
+│   │   ├── input/
+│   │   ├── 01_qc_trimming/
+│   │   ├── 02_trinity_assembly/
+│   │   ├── 03_star_alignment/
+│   │   ├── 04_htseq_quantification/
+│   │   ├── 05_deseq2_deg/
+│   │   │── results/
+│   │   └── logs/
+│   │
+│   └── 03_annotation/
+│       ├── input/
+│       │   ├── assembly/
+│       │   ├── rna_alignments/
+│       │   └── references/
+│       ├── 01_repeat_annotation/
+│       ├── 02_gene_prediction/
+│       ├── 03_functional_annotation/
+│       │── results/
+│       └── logs/
+│  
+└── analysis/
 
 
 <img width="658" height="165" alt="image" src="https://github.com/user-attachments/assets/83fa321f-c5a8-4233-903e-dee2f6dbc61c" />
