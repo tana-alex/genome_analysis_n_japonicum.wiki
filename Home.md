@@ -97,7 +97,7 @@ metadata versioning is via DB
 <summary>Folder structure </summary>
       
 ``` txt
-genome_analysis_n_japonicum/
+data/
 │
 ├── raw_data/
 │   ├── dna_samples/
