@@ -44,7 +44,7 @@ Neede tools:
 
 flowchart TD
     A1[Illumina NovaSeq<br>Short Reads] --> B1
-    A2[Nanopore PromethION<br>Long Reads] --> B6
+    A2[Nanopore PromethION<br>Long Reads] --> B5
     A4[Illumina NovaSeq<br>RNA-seq Reads] --> C2
     B8 --> A5[GCE<br>K-mer Analysis]
     A6[Repeat Libraries] --> D1
@@ -54,10 +54,10 @@ flowchart TD
     subgraph B [DNA Sequencing & Genome Assembly]
         B1[FastQC<br>Quality Control] --> B2[Trimmomatic<br>Quality Filtering]
         B2--> B3[FastQC<br>Quality Control over cleaned reads]
-        B3 --> B4
+        B3 --> B7
+        B5[QC and trimming<br>Filtlong or NanoFilt]  --> B6
         B6[Flye<br>De Novo Assembly] --> B7[NextPolish<br>Polishing]
-        B7 --> B4[Pilon<br> Correction]
-        B4 --> B8[Assembly quality<br>Busco, Quast and BCFtools]
+        B7 --> B8[Assembly quality<br>Busco, Quast and BCFtools]
     end
 
     subgraph C [RNA Sequencing & Transcriptomics]
