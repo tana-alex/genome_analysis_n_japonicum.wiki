@@ -153,14 +153,14 @@ data/
 - **Buffer:** Week 18 is intentionally left open to handle unexpected delays or debugging
 
 
-| Week | Task | Tools | Comments | Status |
+| Week | Task | Tools | Comments | Status/Steps really done (log) |
 |:-----|:------|:------|:---------|:----|
-| **13** | Draft project plan | Markdown, Mermaid | Initial plan with workflow diagram and data management structure | WIP |
-| **14** | Set up environment, project structure, and data organization | UPPMAX, git, github, linux | Decide on what tool to use for pipelines organization | WIP |
-| **14** | Reads preprocessing: trimming + quality check (before and after) | FastQC, Trimmomatic |  |
+| **13** | Draft project plan | Markdown, Mermaid | Initial plan with workflow diagram and data management structure | w13 done  + set up DB for metadata|
+| **14** | Set up environment, project structure, and data organization | UPPMAX, git, github, linux | Decide on what tool to use for pipelines organization | WIP, + set up nextflow, make dnaseq pipeline draft, having UPPMAX access issues|
+| **14** | Reads preprocessing: trimming + quality check (before and after) | FastQC, Trimmomatic | delayed due to UPPMAX issues to w 15 |
 | **15** | Finalize project plan | Markdown | deadline: April 10 |
 | **15** | Genome assembly of Nanopore reads | Flye, NextPolish | Flye assembly is memory and processing time expensive |
-| **15** | Assembly of RNA reads | Trinity |  |
+| **15** | Start pipeline for Assembly of RNA reads | Trinity |  |
 | **16** | Polish assembly with Illumina reads | NextPolish, Pilon | **can be time consuming** |
 | **16** | Assembly quality assessment | BUSCO, QUAST, BCFtools | BUSCO runs on Viridiplantae odb10; **may take 1-2 hours**; generate statistics table for results |
 | **16** | Differential expression pipeline setup | STAR, HTSeq, DESeq2 |  |
