@@ -211,7 +211,7 @@ data/
 
 </details>
 
-## Niphotrichum japonicum Genome Analysis Workflow from original article
+## Appendix: Niphotrichum japonicum Genome Analysis Workflow from original article
 
 <details closed>
 <summary> click to expand </summary>
