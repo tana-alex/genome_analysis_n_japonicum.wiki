@@ -126,11 +126,7 @@ flowchart TD
 
 postgreSQL for storing processing files and pipelines metadata (copy later as local sqlite DB)
 
-data versioning via file name pattern - do we NEED data versioning at all??
-
 docs and code versioning is via git
-
-metadata versioning is via DB
 
 <details closed>
 <summary>Folder structure </summary>
