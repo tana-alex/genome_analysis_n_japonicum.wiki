@@ -4,7 +4,7 @@ Original article goal: collect insights on heat tolerance mechanism and genes in
 
 Produce a high-quality draft genome assembly of Niphotrichum japonicum using Nanopore long reads and Flye, followed by polishing with NextPolish and Pilon, and validate completeness with BUSCO and QUAST.
 
-Generate a de novo transcriptome assembly from RNA-seq data using Trinity to support gene annotation and validate expressed genes.
+Align RNA to support gene annotation and validate expressed genes.
 
 Predict and functionally annotate protein-coding genes using BRAKER2 with RNA-seq evidence and proteome homology, supported by repeat masking with RepeatMasker.
 
@@ -20,7 +20,14 @@ Conduct optional pathway enrichment analysis on differentially expressed genes u
 [CRA011555](https://ngdc.cncb.ac.cn/gsa/browse/CRA011555)	The Illumina clean reads of Niphotrichum japonicum
 - Type of data
 
-## Needed Data (from the Article)
+## Needed Data 
+
+### Cleaned Chromosome 3 file:
+* /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data.
+* whole genome: /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/whole_genome_data
+
+
+### original from the Article
 
 | Sample Type | Data Type | Description | Source in Article |
 |:------------|:----------|:------------|:------------------|
@@ -51,7 +58,6 @@ Conduct optional pathway enrichment analysis on differentially expressed genes u
 | Tool | Purpose |
 |------|---------|
 | **Trimmomatic** | Quality filtering of RNA-seq reads |
-| **Trinity** | *De novo* transcriptome assembly / unigene generation |
 | **STAR** | RNA-seq read alignment to reference genome |
 | **HTSeq** | Generate feature count matrix from aligned RNA-seq data |
 | **DESeq2** | Differential expression analysis |
@@ -95,8 +101,7 @@ flowchart TD
     end
 
     subgraph C [RNA Sequencing & Transcriptomics]
-        C2[Trimmomatic<br>Quality Filtering] --> C3[Trinity<br>De Novo Assembly / Unigenes]
-        C3 --> C4[STAR<br>RNA Alignment]
+        C2[Trimmomatic<br>Quality Filtering] --> C4[STAR<br>RNA Alignment]
         C4 --> C5[HTSeq<br>Feature Counts Matrix]
         C5 --> C6[DESeq2<br>Differential Expression Analysis]
     end
@@ -158,7 +163,6 @@ data/
 │   ├── 02_rna_analysis/
 │   │   ├── input/
 │   │   ├── 01_qc_trimming/
-│   │   ├── 02_trinity_assembly/
 │   │   ├── 03_star_alignment/
 │   │   ├── 04_htseq_quantification/
 │   │   ├── 05_deseq2_deg/
@@ -194,7 +198,7 @@ data/
 | **14** | Reads preprocessing: trimming + quality check (before and after) | FastQC, Trimmomatic | delayed due to UPPMAX issues to w 15 |
 | **15** | Finalize project plan | Markdown | deadline: April 10 |
 | **15** | Genome assembly of Nanopore reads | Flye, NextPolish | Flye assembly is memory and processing time expensive |
-| **15** | Start pipeline for Assembly of RNA reads | Trinity |  |
+| **15** | Start pipeline for RNA reads | Trimmomatic, STAR|  |
 | **16** | Polish assembly with Illumina reads | NextPolish, Pilon | **can be time consuming** |
 | **16** | Assembly quality assessment | BUSCO, QUAST, BCFtools | BUSCO runs on Viridiplantae odb10; **may take 1-2 hours**; generate statistics table for results |
 | **16** | Differential expression pipeline setup | STAR, HTSeq, DESeq2 |  |
