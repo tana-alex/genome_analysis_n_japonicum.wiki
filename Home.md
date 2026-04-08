@@ -33,9 +33,43 @@ Conduct optional pathway enrichment analysis on differentially expressed genes u
 
 ## Proposed Workflow
 
-Neede tools:
+<details closed>
+<summary>Tools Used in the Bioinformatics Flow</summary>
 
-*TBD*
+
+### DNA Sequencing & Genome Assembly
+| Tool | Purpose |
+|------|---------|
+| **FastQC** | Quality control of raw and cleaned short reads |
+| **Trimmomatic** | Quality filtering & adapter trimming for short reads |
+| **Filtlong / NanoFilt** | Quality control and trimming for Nanopore long reads |
+| **Flye** | *De novo* assembly of long reads |
+| **NextPolish** | Polishing the assembled genome |
+| **Busco, Quast, BCFtools** | Assembly quality assessment |
+
+### RNA Sequencing & Transcriptomics
+| Tool | Purpose |
+|------|---------|
+| **Trimmomatic** | Quality filtering of RNA-seq reads |
+| **Trinity** | *De novo* transcriptome assembly / unigene generation |
+| **STAR** | RNA-seq read alignment to reference genome |
+| **HTSeq** | Generate feature count matrix from aligned RNA-seq data |
+| **DESeq2** | Differential expression analysis |
+
+### Genome Annotation
+| Tool | Purpose |
+|------|---------|
+| **RepeatMasker** | Repeat annotation in the genome |
+| **BRAKER2** | Gene prediction (integrates RNA-seq & protein evidence) |
+| **eggNOG-mapper** | Functional annotation of predicted genes |
+
+### Additional / Supportive Tools
+| Tool | Purpose |
+|------|---------|
+| **GCE** | *K*-mer analysis for genome characteristics |
+| **KEGG & GO** | Optional pathway analysis from expression data |
+
+</details>
 
 <details closed>
 <summary>pipelines workflow </summary>
