@@ -8,11 +8,46 @@
 |QC and trimming long reads |      pigz -dc -p 2 /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/**chr3_clean_nanopore.fq.gz**     \| **NanoFilt** -q 10 -l 500 --headcrop 50 \| pigz -p 2 > **lr_filtered.fastq.gz** |
 | De Novo Assembly on long reads |  **flye** --nano-raw **lr_filtered.fastq.gz**  --out-dir **lr_flye_output/** --threads 4  |
 | RNA Quality Filtering | **trimmomatic** PE -threads 2  \ <br>   /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/**Control_Y_f1.fq.gz** \ <br>   /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/**Control_Y_r2.fq.gz** \ <br>   **rnacy_trimm_out/R1_paired.fastq.gz** **rnacY_trimm_out/R1_unpaired.fastq.gz** \ <br>   **rnacY_trimm_out/R2_paired.fastq.gz**  **rnacY_trimm_out/R2_unpaired.fastq.gz** \ <br>  ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3   SLIDINGWINDOW:4:15 MINLEN:36   |
-|  DNA Polishing|    |
-| Assembly quality  |    |
-|  RNA Alignment |    |
-|   |    |
+|  DNA Polishing|   nextPolish nextpolish.cfg <br> cp flye_output/assembly.fasta ./genome.nextpolish.fa  <br>  echo "/full/path/to/R1_paired.fastq.gz  /full/path/to/R2_paired.fastq.gz" > sgs.fofn <br><br>  [General] <br>  job_type = local <br> job_prefix = nextpolish <br>  task = 12 <br> rewrite = yes <br> deltmp = yes   <br> parallel_jobs = 4 <br> multithread_jobs = 4 <br> genome_size = auto <br> workdir = ./nextpolish_output <br> polish_options = -p {multithread_jobs} <br> [sgs_option]  <br> sgs_fofn = sgs.fofn <br> sgs_options = -max_depth 100 |
+| Assembly quality  |   # For plants (most likely for moss)
+busco -i assembly.fasta -l viridiplantae_odb10 -o busco_results -m genome -c 4
+
+ Alternative plant databases:
+busco -i assembly.fasta -l embryophyta_odb10 -o busco_results -m genome -c 4 
+
+
+ Basic stats
+quast assembly.fasta -o quast_output -t 4
+
+ With reference genome (if available)
+quast assembly.fasta -r reference_genome.fasta -o quast_output -t 4
+
+For multiple assemblies comparison
+quast assembly1.fasta assembly2.fasta polished_assembly.fasta -o quast_comparison -t 4
+
+
+
+Step 1: Index assembly
+bwa index assembly.fasta
+
+Step 2: Map reads back to assembly
+bwa mem -t 4 assembly.fasta R1_paired.fastq.gz R2_paired.fastq.gz | \
+    samtools sort -o mapped.bam
+samtools index mapped.bam
+
+Step 3: Call variants (to find potential assembly errors)
+bcftools mpileup -f assembly.fasta mapped.bam | \
+    bcftools call -mv -Oz -o variants.vcf.gz
+
+Step 4: Get stats
+bcftools stats variants.vcf.gz > variant_stats.txt
+
+
+
+ |
 | Repeat Annotation |    |
+|   |    |
+|  RNA Alignment |    |
 | Gene Prediction |    |
 | Functional Annotation |    |
 
