@@ -1,3 +1,19 @@
+## status and code
+
+| step| command |
+|------|---------|
+| FastQC initial reads |  fastqc --extract /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_Rx.fastq.gz -t 2 -o fastqc_rx |
+| Quality Filtering | trimmomatic PE --threads 2 \  <br> /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R1.fastq.gz \ <br>    /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R2.fastq.gz \ <br>      sr_trimm_out/R1_paired.fastq.gz sr_trimm_out/R1_unpaired.fastq.gz \ <br>     sr_trimm_out/R2_paired.fastq.gz  sr_trimm_out/R2_unpaired.fastq.gz \ <br>    ILLUMINACLIP:TruSeq3-PE.fa:2:30:10  MINLEN:50 SLIDINGWINDOW:4:20 LEADING:5 TRAILING:5  |
+| FastQC cleaned reads |     fastqc --extract  sr_trimm_out/Rx_paired.fastq.gz -t 6 -o fastqc_clean_rx |
+|QC and trimming long reads |      pigz -dc -p 2 /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_clean_nanopore.fq.gz     \| NanoFilt -q 10 -l 500 --headcrop 50 \| pigz -p 2 > lr_filtered.fastq.gz|
+|  |    |
+|  |    |
+|  |    |
+
+
+
+
+
 
 ## Results and Discussion
 
