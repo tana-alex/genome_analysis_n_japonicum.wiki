@@ -77,7 +77,7 @@ Conduct optional pathway enrichment analysis on differentially expressed genes u
 
 </details>
 
-<details closed>
+<details open>
 <summary>pipelines workflow </summary>
 
 ```mermaid
@@ -90,12 +90,25 @@ flowchart TD
     A6[Repeat Libraries] --> D1
     A7[7 Embryophytes<br>Proteome sequences] --> D2
     B8--> A10[Final Assembly<br>Only 3d Chromosome]
+  A10 --> C4
+
+
+    style B1 fill:#d9ead3
+         style B2 fill:#d9ead3
+        style B3 fill:#d9ead3
+
+        style B5 fill:#d9ead3
+
+        style B6 fill:#fff2cc
+        style B7 fill:#f4cccc
+        style B8 fill:#f4cccc
+        style D1 fill:#f4cccc
 
     subgraph B [DNA Sequencing & Genome Assembly]
         B1[FastQC<br>Quality Control] --> B2[Trimmomatic<br>Quality Filtering]
         B2--> B3[FastQC<br>Quality Control over cleaned reads]
         B3 --> B7
-        B5[QC and trimming<br>Filtlong or NanoFilt]  --> B6
+        B5[QC and trimming<br> NanoFilt]  --> B6
         B6[Flye<br>De Novo Assembly] --> B7[NextPolish<br>Polishing]
         B7 --> B8[Assembly quality<br>Busco, Quast and BCFtools]
     end
