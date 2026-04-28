@@ -99,10 +99,12 @@ flowchart TD
 
         style B5 fill:#d9ead3
 
-        style B6 fill:#fff2cc
-        style B7 fill:#f4cccc
-        style B8 fill:#f4cccc
-        style D1 fill:#f4cccc
+        style B6 fill:#f4cccc
+        style B7 fill:#d9ead3
+        style B8 fill:#d9ead3
+        style D1 fill:#fff2cc
+
+        style C2 fill:white
 
     subgraph B [DNA Sequencing & Genome Assembly]
         B1[FastQC<br>Quality Control] --> B2[Trimmomatic<br>Quality Filtering]
@@ -204,17 +206,17 @@ data/
 |:-----|:------|:------|:---------|:----|
 | **13** | Draft project plan | Markdown, Mermaid | Initial plan with workflow diagram and data management structure | w13 done  + set up DB for metadata|
 | **14** | Set up environment, project structure, and data organization | UPPMAX, git, github, linux | Decide on what tool to use for pipelines organization | WIP, + set up nextflow, make dnaseq pipeline draft, having UPPMAX access issues|
-| **14** | Reads preprocessing: trimming + quality check (before and after) | FastQC, Trimmomatic | delayed due to UPPMAX issues to w 15 |
-| **15** | Finalize project plan | Markdown | deadline: April 10 |
-| **15** | Genome assembly of Nanopore reads | Flye, NextPolish | Flye assembly is memory and processing time expensive |
-| **15** | Start pipeline for RNA reads | Trimmomatic, STAR|  |
+| **14->16** | Reads preprocessing: trimming + quality check (before and after) | FastQC, Trimmomatic | delayed due to UPPMAX issues -> done in w16 |
+| **15** | Finalize project plan | Markdown | deadline: April 10 -> done |
+| **15->16** | Genome assembly of Nanopore reads | Flye, NextPolish | Flye assembly is memory and processing time expensive -> WIP w16 |
+| **15->16** | Start pipeline for RNA reads | Trimmomatic, STAR|  |
 | **16** | Polish assembly with Illumina reads | NextPolish, Pilon | **can be time consuming** |
 | **16** | Assembly quality assessment | BUSCO, QUAST, BCFtools | BUSCO runs on Viridiplantae odb10; **may take 1-2 hours**; generate statistics table for results |
 | **16** | Differential expression pipeline setup | STAR, HTSeq, DESeq2 |  |
 | **17** | Structural and functional annotation | BRAKER2, RepeatMasker, eggNOG-mapper | **may take a lot of time** depending on compute resources |
 | **17** | Differential expression analysis (including all comparisons) | DESeq2  |  |
 | **17** | Annotation results analysis | Custom scripts, Excel, TBD |  |
-| **17** | Documentation update and results refinement | Markdown |  |
+| **18** | Documentation update and results refinement | Markdown | **annotation lab** |
 | **19** | Additional pathway analysis (if time permits) | GSEAPY, GOATOOLS, clusterProfiler | Requires ortholog mapping to Arabidopsis; **enrichment analysis is fast but ortholog mapping may take 1 day** |
 | **19** | Documentation update (pathway results) | Markdown | Add pathway figures and enrichment tables to results |
 | **21** | Submit materials | GitHub, figshare | Upload final assembly, annotations, count matrix, DEG lists to repository; prepare README |
