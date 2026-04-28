@@ -2,53 +2,17 @@
 
 | step| command |
 |------|---------|
-| FastQC initial reads |  **fastqc** --extract /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/**chr3_illumina_Rx.fastq.gz** -t 2 -o **fastqc_rx** |
-| Quality Filtering | **trimmomatic** PE --threads 2 \  <br> /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/**chr3_illumina_R1.fastq.gz** \ <br>    /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/**chr3_illumina_R2.fastq.gz** \ <br>      sr_trimm_out/**R1_paired.fastq.gz** sr_trimm_out/**R1_unpaired.fastq.gz** \ <br>     sr_trimm_out/**R2_paired.fastq.gz**  sr_trimm_out/**R2_unpaired.fastq.gz** \ <br>    ILLUMINACLIP:TruSeq3-PE.fa:2:30:10  MINLEN:50 SLIDINGWINDOW:4:20 LEADING:5 TRAILING:5  |
-| FastQC cleaned reads |    **fastqc** --extract  sr_trimm_out/**Rx_paired.fastq.gz** -t 6 -o **fastqc_clean_rx** |
-|QC and trimming long reads |      pigz -dc -p 2 /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/**chr3_clean_nanopore.fq.gz**     \| **NanoFilt** -q 10 -l 500 --headcrop 50 \| pigz -p 2 > **lr_filtered.fastq.gz** |
-| De Novo Assembly on long reads |  **flye** --nano-raw **lr_filtered.fastq.gz**  --out-dir **lr_flye_output/** --threads 4  |
-| RNA Quality Filtering | **trimmomatic** PE -threads 2  \ <br>   /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/**Control_Y_f1.fq.gz** \ <br>   /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/**Control_Y_r2.fq.gz** \ <br>   **rnacy_trimm_out/R1_paired.fastq.gz** **rnacY_trimm_out/R1_unpaired.fastq.gz** \ <br>   **rnacY_trimm_out/R2_paired.fastq.gz**  **rnacY_trimm_out/R2_unpaired.fastq.gz** \ <br>  ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3   SLIDINGWINDOW:4:15 MINLEN:36   |
-|  DNA Polishing|   nextPolish nextpolish.cfg <br> cp flye_output/assembly.fasta ./genome.nextpolish.fa  <br>  echo "/full/path/to/R1_paired.fastq.gz  /full/path/to/R2_paired.fastq.gz" > sgs.fofn <br><br>  [General] <br>  job_type = local <br> job_prefix = nextpolish <br>  task = 12 <br> rewrite = yes <br> deltmp = yes   <br> parallel_jobs = 4 <br> multithread_jobs = 4 <br> genome_size = auto <br> workdir = ./nextpolish_output <br> polish_options = -p {multithread_jobs} <br> [sgs_option]  <br> sgs_fofn = sgs.fofn <br> sgs_options = -max_depth 100 |
-| Assembly quality  |   # For plants (most likely for moss)
-busco -i assembly.fasta -l viridiplantae_odb10 -o busco_results -m genome -c 4
-
- Alternative plant databases:
-busco -i assembly.fasta -l embryophyta_odb10 -o busco_results -m genome -c 4 
-
-
- Basic stats
-quast assembly.fasta -o quast_output -t 4
-
- With reference genome (if available)
-quast assembly.fasta -r reference_genome.fasta -o quast_output -t 4
-
-For multiple assemblies comparison
-quast assembly1.fasta assembly2.fasta polished_assembly.fasta -o quast_comparison -t 4
-
-
-
-Step 1: Index assembly
-bwa index assembly.fasta
-
-Step 2: Map reads back to assembly
-bwa mem -t 4 assembly.fasta R1_paired.fastq.gz R2_paired.fastq.gz | \
-    samtools sort -o mapped.bam
-samtools index mapped.bam
-
-Step 3: Call variants (to find potential assembly errors)
-bcftools mpileup -f assembly.fasta mapped.bam | \
-    bcftools call -mv -Oz -o variants.vcf.gz
-
-Step 4: Get stats
-bcftools stats variants.vcf.gz > variant_stats.txt
-
-
-
- |
-| Repeat Annotation |    |
-|   |    |
-|  RNA Alignment |    |
-| Gene Prediction |    |
+| FastQC initial reads |  `fastqc --extract /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_Rx.fastq.gz -t 2 -o fastqc_rx` |
+| Quality Filtering | `trimmomatic PE --threads 2 \`<br>`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R1.fastq.gz \`<br>`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R2.fastq.gz \`<br>`sr_trimm_out/R1_paired.fastq.gz sr_trimm_out/R1_unpaired.fastq.gz \`<br>`sr_trimm_out/R2_paired.fastq.gz sr_trimm_out/R2_unpaired.fastq.gz \`<br>`ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 MINLEN:50 SLIDINGWINDOW:4:20 LEADING:5 TRAILING:5` |
+| FastQC cleaned reads |    `fastqc --extract sr_trimm_out/Rx_paired.fastq.gz -t 6 -o fastqc_clean_rx` |
+|QC and trimming long reads |      `pigz -dc -p 2 /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_clean_nanopore.fq.gz &#124; NanoFilt -q 10 -l 500 --headcrop 50 &#124; pigz -p 2 > lr_filtered.fastq.gz` |
+| De Novo Assembly on long reads |  `flye --nano-raw lr_filtered.fastq.gz --out-dir lr_flye_output/ --threads 4` OR  <br> `flye --nano-raw lr_filtered.fastq.gz \`<br>`--genome-size 15m \`<br>`--out-dir lr_flye_output/ \`<br>`--threads 2 \`<br>`--keep-haplotypes \`<br>`--asm-coverage 100 \`<br>`--min-overlap 5000` |
+| RNA Quality Filtering | `trimmomatic PE -threads 2 \`<br>`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/Control_Y_f1.fq.gz \`<br>`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/Control_Y_r2.fq.gz \`<br>`rnacy_trimm_out/R1_paired.fastq.gz rnacY_trimm_out/R1_unpaired.fastq.gz \`<br>`rnacY_trimm_out/R2_paired.fastq.gz rnacY_trimm_out/R2_unpaired.fastq.gz \`<br>`ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36` |
+|  DNA Polishing|   `bwa index lr_flye_output/assembly.fasta`<br>`samtools faidx lr_flye_output/assembly.fasta`<br>`bwa mem -t 2 lr_flye_output/assembly.fasta sr_trimm_out/R1_paired.fastq.gz sr_trimm_out/R2_paired.fastq.gz &#124; samtools sort -@ 2 -o polishing/aligned.bam`<br>`samtools index polishing/aligned.bam`<br>`pilon --genome lr_flye_output/assembly.fasta --frags polishing/aligned.bam --output polished --outdir pilon_output --threads 2 --changes --vcf` |
+| Assembly quality  |     `busco -i pilon_output/polished.fasta -l viridiplantae_odb10 -o busco_results_polished  -m genome -c 2`<br>`busco -i lr_flye_output/assembly.fasta -l viridiplantae_odb10 -o busco_results_orig  -m genome -c 2`<br>`quast lr_flye_output/assembly.fasta -t 2 -o lr_assembly_orig_quality_output`<br>`quast pilon_output/polished.fasta -t 2 -o lr_assembly_polished_quality_output`<br>`quast pilon_output/polished.fasta -t 2 -r /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/Ceratodon_purpureus//C_purpureus.fna -o a_polished_comparison_output`<br>`quast lr_flye_output/assembly.fasta -t 2 -r /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/Ceratodon_purpureus//C_purpureus.fna -o lr_a_orig_comparison_output`| 
+| Repeat Annotation   |  `RepeatMasker -species viridiplantae -pa 4 -gff -dir repeatmasker_output pilon_output/polished.fasta` OR <br> `BuildDatabase -name moss_repeats pilon_output/polished.fasta` <br> `RepeatModeler -database moss_repeats -threads 2 -LTRStruct` <br> `RepeatMasker -lib moss_repeats-families.fa` | 
+|  RNA Alignment | example, but done for all samples<br>`STAR --genomeDir star_index \` <br> `--readFilesIn /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/Control_1_f1.fq.gz /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/Control_1_r2.fq.gz \` <br> `--readFilesCommand gunzip -c \` <br> `--outFileNamePrefix Control_1_ \` <br>   `--outSAMtype BAM SortedByCoordinate \` <br> `--runThreadN 2 \` <br> `--outSAMattributes All`   |
+| Gene Prediction |  `braker.pl --genome=pilon_output/polished.fasta \` <br> `--bam=Control_1_Aligned.sortedByCoord.out.bam,Control_2_Aligned.sortedByCoord.out.bam,Control_3_Aligned.sortedByCoord.out.bam,Heat_treated_1_Aligned.sortedByCoord.out.bam,Heat_treated_2_Aligned.sortedByCoord.out.bam,Heat_treated_3_Aligned.sortedByCoord.out.bam \` <br> `--species=moss \` <br> `--cores=2 \` <br> `--softmasking`  |
 | Functional Annotation |    |
 
 
