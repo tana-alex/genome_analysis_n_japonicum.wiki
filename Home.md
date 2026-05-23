@@ -58,7 +58,7 @@ Conduct optional pathway enrichment analysis on differentially expressed genes u
 | Tool | Purpose |
 |------|---------|
 | **Trimmomatic** | Quality filtering of RNA-seq reads |
-| **STAR** | RNA-seq read alignment to reference genome |
+| **Hisat2** | RNA-seq read alignment to reference genome |
 | **HTSeq** | Generate feature count matrix from aligned RNA-seq data |
 | **DESeq2** | Differential expression analysis |
 
@@ -88,23 +88,10 @@ flowchart TD
     A4[Illumina NovaSeq<br>RNA-seq Reads] --> C2
     B8 --> A5[GCE<br>K-mer Analysis]
     A6[Repeat Libraries] --> D1
-    A7[7 Embryophytes<br>Proteome sequences] --> D2
     B8--> A10[Final Assembly<br>Only 3d Chromosome]
   A10 --> C4
 
 
-    style B1 fill:#d9ead3
-         style B2 fill:#d9ead3
-        style B3 fill:#d9ead3
-
-        style B5 fill:#d9ead3
-
-        style B6 fill:#f4cccc
-        style B7 fill:#d9ead3
-        style B8 fill:#d9ead3
-        style D1 fill:#fff2cc
-
-        style C2 fill:white
 
     subgraph B [DNA Sequencing & Genome Assembly]
         B1[FastQC<br>Quality Control] --> B2[Trimmomatic<br>Quality Filtering]
@@ -116,7 +103,7 @@ flowchart TD
     end
 
     subgraph C [RNA Sequencing & Transcriptomics]
-        C2[Trimmomatic<br>Quality Filtering] --> C4[STAR<br>RNA Alignment]
+        C2[Trimmomatic<br>Quality Filtering] --> C4[Hisat2<br>RNA Alignment]
         C4 --> C5[HTSeq<br>Feature Counts Matrix]
         C5 --> C6[DESeq2<br>Differential Expression Analysis]
     end
