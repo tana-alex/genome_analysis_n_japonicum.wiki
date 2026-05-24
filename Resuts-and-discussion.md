@@ -182,12 +182,6 @@ I combined BLAST results with EggNOG annotations to characterize functions of th
  
 ### Results
 
-<img width="600" height="450" alt="Figure5B_FunctionCategories" src="https://github.com/user-attachments/assets/715b19b1-e498-4f1b-a8cb-78afa1b54dd7"  />
-
-<br><em> Fold change distribution of heat stress genes, categorized by response magnitude</em>
-
-
-
 
 <img width="540" height="350" alt="Figure6B_ResponseSummary" src="https://github.com/user-attachments/assets/865ba24a-c411-44c3-8a30-9bf45dcce907"  style="width: 30%"/>
 
