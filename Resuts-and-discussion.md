@@ -8,12 +8,23 @@ All sequencing data were quality-assessed before downstream analysis to ensure s
 ### Results
  
 #### Nanopore Long-Read Sequencing (Assembly)
+
+<img width="700" height="500" alt="LengthvsQualityScatterPlot_dot" src="https://github.com/user-attachments/assets/0dba1552-e007-4ffb-815a-3fdde7ab1aa4" />
+
+
+<img width="700" height="500" alt="WeightedHistogramReadlength" src="https://github.com/user-attachments/assets/c62d4243-58bc-427a-ad7e-7f9df5419c31" />
+
+
 - **Total reads**: 348,136 high-quality reads
 - **Total yield**: 6.03 Gb after quality filtering
 - **Read length distribution**: 500 bp - 129.3 kb (average: 17.3 kb)
 - **Genome coverage**: ~387x coverage (6.03 Gb / 15.6 Mb genome)
 - **Quality threshold**: Q10 minimum (90% base accuracy)
+
 #### Illumina Short-Read Sequencing (Polishing)
+
+<img width="400" alt="dna_per_base_quality" src="https://github.com/user-attachments/assets/5d8e9329-2249-4190-b058-fd602d84a864" />
+
 - **Total read pairs**: 20.8 million paired-end reads
 - **Read length**: 2-150 bp (after quality trimming)
 - **Total yield**: ~3.0 Gb high-quality sequence data
@@ -22,7 +33,12 @@ All sequencing data were quality-assessed before downstream analysis to ensure s
 - **GC content**: 41% (consistent with assembly GC content)
 - **Adapter contamination**: 0% detected
 - **Coverage for polishing**: ~190x coverage
+
 #### RNA-seq Data (Expression Analysis)
+
+<img width="400" alt="contrper_base_quality" src="https://github.com/user-attachments/assets/ad9429de-abf5-4db1-ac5c-138214867778" />
+<img width="400"  alt="ht_per_base_quality" src="https://github.com/user-attachments/assets/5f7e22ff-247f-481b-a716-064f28494bab" />
+
 - **Samples**: 6 libraries (3 control + 3 heat-treated, biological replicates)
 - **Read format**: Paired-end reads (f1/r2 naming convention)  
 - **Total reads per sample**: ~22 million read pairs (43-46M total reads)
@@ -31,6 +47,8 @@ All sequencing data were quality-assessed before downstream analysis to ensure s
 - **GC content**: 51% 
 - **Pre-processing**: Adapter-trimmed and quality-filtered
 - **FastQC assessment**: 8 PASS, 2 WARN, 2 FAIL (typical for RNA-seq data)
+
+
 ### Discussion
 The sequencing data showed excellent quality metrics suitable for comprehensive genomic analysis. Long-read sequencing achieved high coverage (~387x) with substantial read lengths (average 17.3 kb), providing sufficient spanning power for accurate assembly of repetitive regions. Illumina short-read data provided high-quality polishing coverage (~190x) with minimal adapter contamination and consistent GC content, ensuring accurate base-level error correction.
  
@@ -51,6 +69,10 @@ This project is to analyze heat stress response in the moss *Niphotrichum japoni
 Chromosome 3 was assembled using Flye v2.9, Nanopore reads were provided as input with `--nano-raw` flag, and estimated genome size `--genome-size 16m` and smaller coverage constraints at  `--asm-coverage 50` to improve contiguity for this challenging bryophyte genome. The initial assembly was polished using Pilon v1.24, which corrects base-level errors by aligning short Illumina reads (20.8 million read pairs, 2-150 bp after trimming, 0% poor quality reads,  41% GC content) to the assembly and identifying inconsistencies. Assembly quality was assessed using BUSCO v5.8.2 with the viridiplantae database and QUAST v5.3 for basic statistics.
  
 ### Results
+
+<img width="600" alt="Quality_Metrics_Summary" src="https://github.com/user-attachments/assets/85433ca1-1653-42c4-90c9-4983cc9578dd" />
+
+
 - **Final assembly size**: 15.6 Mb
 - **Contig count**: 30 (reduced from 195 after initial attempt with bigger coverage rules)
 - **N50**: 2.08 Mb
@@ -100,6 +122,13 @@ Gene prediction achieved high-quality structural annotation with all 286 predict
 Functional annotation was performed using two complementary approaches. EggNOG-mapper v2.1.12 was used in HMMER mode (`-m hmmer`) with plant-specific databases (taxonomic scope 33090 for Viridiplantae) to assign orthologous groups, GO terms, and KEGG pathways. BLAST+ v2.16.0 was used for additional validation with searches against SwissProt database. I assigned confidence categories based on BLAST percentage identity: High (≥80%), Good (50-79%), Moderate (25-49%), and Low (<25%). The best hit per gene (lowest e-value) was selected for BLAST analysis, and results were combined with EggNOG annotations using R data manipulation.
  
 ### Results
+
+<img width="400" alt="Annotation_Success_Rates" src="https://github.com/user-attachments/assets/7e8eaa8a-b3b1-4306-b949-1349432376f8" />
+
+
+<img width="600"  alt="BLAST_Identity_Distribution" src="https://github.com/user-attachments/assets/6eba1471-92f5-4d0e-8194-5da1eef2caa5" />
+
+
 - **EggNOG annotation success**: 93.4% (267/286 genes)
 - **GO term coverage**: 43.4% (124/286 genes)
 - **KEGG pathway coverage**: 40.9% (117/286 genes)
@@ -116,6 +145,22 @@ RNA-seq reads were aligned using HISAT2 v2.2.1 against the repeat-masked chromos
  
 ### Results
  
+<img src="https://github.com/user-attachments/assets/34ece88f-53d6-4b5f-bd34-64b9b86372d5" width="600" alt="Fold Change Distribution" />
+
+<br><em>Fold change distribution of heat stress genes, categorized by response magnitude</em>
+
+
+<img src="https://github.com/user-attachments/assets/8ca2a77d-0c10-4504-af4e-b470ace0f456" width="600" alt="Top 3 Targets" />  
+
+<br><em>Expression levels of three priority validation targets</em>
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/91023867-c86d-469d-a7fe-8efc8ea58ecd" />
+
+<br><em>Heatmap of top 20 heat stress response genes showing expression patterns across control and heat-treated samples</em>
+
+<img width="600" alt="Sample_Correlation_Matrix" src="https://github.com/user-attachments/assets/c53008e0-065a-4c6b-abb9-30e1bfc85c36" />
+
+
 #### Expression Detection and Mapping
 - **Mapping rate**: 9.31% (expected for single chromosome analysis)
 - **Total reads assigned**: 4.8 million reads across 285 genes
@@ -138,6 +183,24 @@ The detection of 286 expressed genes with clear differential responses demonstra
 I combined BLAST results with EggNOG annotations to characterize functions of the 36 upregulated genes. Best BLAST hits were selected based on lowest e-value per gene, and prioritized genes using fold change magnitude, statistical significance, and functional annotation confidence.
  
 ### Results
+
+<img width="600" height="450" alt="Figure5B_FunctionCategories" src="https://github.com/user-attachments/assets/715b19b1-e498-4f1b-a8cb-78afa1b54dd7"  />
+
+<br><em> Fold change distribution of heat stress genes, categorized by response magnitude</em>
+
+
+
+
+<img width="540" height="350" alt="Figure6B_ResponseSummary" src="https://github.com/user-attachments/assets/865ba24a-c411-44c3-8a30-9bf45dcce907"  style="width: 30%"/>
+
+<br><emFold change distribution of heat stress genes, categorized by response magnitude</em>
+
+
+<img width="660" height="380" alt="Figure5C_FoldChangeDistribution" src="https://github.com/user-attachments/assets/39ba735e-dde1-4e51-8fc8-9460b2b7f55f" style="width: 30%"/>
+
+<br><em>Fold change distribution of heat stress genes, categorized by response magnitude</em>
+
+
 The 36 heat stress candidates showed 2.0-fold to 46-fold upregulation (log2FC 1.0 to 5.5), with all genes statistically significant (padj < 0.05). Expression responses clustered into extreme responders (>8-fold, 3 genes), strong responders (4-8 fold, 7 genes), and moderate responders (2-4 fold, 26 genes).
  
 ### Genes with Good Functional Confidence (>50% BLAST Identity)
