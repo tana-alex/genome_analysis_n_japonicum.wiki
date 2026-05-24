@@ -70,8 +70,6 @@ Chromosome 3 was assembled using Flye v2.9, Nanopore reads were provided as inpu
  
 ### Results
 
-<img width="600" alt="Quality_Metrics_Summary" src="https://github.com/user-attachments/assets/85433ca1-1653-42c4-90c9-4983cc9578dd" />
-
 
 - **Final assembly size**: 15.6 Mb
 - **Contig count**: 30 (reduced from 195 after initial attempt with bigger coverage rules)
