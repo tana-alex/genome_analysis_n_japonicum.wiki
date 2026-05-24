@@ -215,16 +215,19 @@ The 36 heat stress candidates showed 2.0-fold to 46-fold upregulation (log2FC 1.
 - **Function**: MAP kinase kinase kinase (50% identity)
 - **Heat relevance**: Primary heat stress signaling pathway in plants
 - **Mechanism**: Activates downstream MAPK → transcription factors → heat response genes
+
 **Priority 2: g123.t1 - Cytoprotective Response**
 - **Expression**: 9.5-fold increase (log2FC 3.25, padj 4.8×10⁻¹⁰)
 - **Function**: Apoptosis inhibitor Bax1 (62% identity)
 - **Heat relevance**: Direct protection against heat-induced cell death
 - **Mechanism**: Prevents mitochondrial damage and apoptotic cascades during thermal stress
+
 **Priority 3: g254.t1 - Stress Response Coordinator**
 - **Expression**: 2.9-fold increase (log2FC 1.52, padj 2.3×10⁻³)
 - **Function**: PP2A serine/threonine phosphatase (89% identity)
 - **Heat relevance**: Central hub regulating multiple stress response pathways
 - **Mechanism**: Dephosphorylates key stress proteins, regulates HSP activation
+
 ### Major Discovery Highlight: Extreme Expression Unknowns
 While focusing on functionally characterized genes for reliable validation, this study also identified unprecedented heat stress responses in poorly characterized genes:
  
