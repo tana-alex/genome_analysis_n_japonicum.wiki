@@ -2,7 +2,7 @@
 
 Original article goal: collect insights on heat tolerance mechanism and genes involved of m.japonicum
 
-Produce a high-quality draft genome assembly of Niphotrichum japonicum using Nanopore long reads and Flye, followed by polishing with NextPolish and Pilon, and validate completeness with BUSCO and QUAST.
+Produce a high-qauality draft genome assembly of Niphotrichum japonicum using Nanopore long reads and Flye, followed by polishing with NextPolish and Pilon, and validate completeness with BUSCO and QUAST.
 
 Align RNA to support gene annotation and validate expressed genes.
 
